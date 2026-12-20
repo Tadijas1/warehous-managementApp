@@ -9,43 +9,43 @@ ifndef verbose
 endif
 
 ifeq ($(config),debug_x64)
-  magazine_managementApp_config = debug_x64
+  warehous_managementApp_config = debug_x64
   raylib_config = debug_x64
 
 else ifeq ($(config),debug_x86)
-  magazine_managementApp_config = debug_x86
+  warehous_managementApp_config = debug_x86
   raylib_config = debug_x86
 
 else ifeq ($(config),debug_arm64)
-  magazine_managementApp_config = debug_arm64
+  warehous_managementApp_config = debug_arm64
   raylib_config = debug_arm64
 
 else ifeq ($(config),release_x64)
-  magazine_managementApp_config = release_x64
+  warehous_managementApp_config = release_x64
   raylib_config = release_x64
 
 else ifeq ($(config),release_x86)
-  magazine_managementApp_config = release_x86
+  warehous_managementApp_config = release_x86
   raylib_config = release_x86
 
 else ifeq ($(config),release_arm64)
-  magazine_managementApp_config = release_arm64
+  warehous_managementApp_config = release_arm64
   raylib_config = release_arm64
 
 else
   $(error "invalid configuration $(config)")
 endif
 
-PROJECTS := magazine-managementApp raylib
+PROJECTS := warehous-managementApp raylib
 
 .PHONY: all clean help $(PROJECTS) 
 
 all: $(PROJECTS)
 
-magazine-managementApp: raylib
-ifneq (,$(magazine_managementApp_config))
-	@echo "==== Building magazine-managementApp ($(magazine_managementApp_config)) ===="
-	@${MAKE} --no-print-directory -C . -f magazine-managementApp.make config=$(magazine_managementApp_config)
+warehous-managementApp: raylib
+ifneq (,$(warehous_managementApp_config))
+	@echo "==== Building warehous-managementApp ($(warehous_managementApp_config)) ===="
+	@${MAKE} --no-print-directory -C . -f warehous-managementApp.make config=$(warehous_managementApp_config)
 endif
 
 raylib:
@@ -55,7 +55,7 @@ ifneq (,$(raylib_config))
 endif
 
 clean:
-	@${MAKE} --no-print-directory -C . -f magazine-managementApp.make clean
+	@${MAKE} --no-print-directory -C . -f warehous-managementApp.make clean
 	@${MAKE} --no-print-directory -C . -f raylib.make clean
 
 help:
@@ -72,7 +72,7 @@ help:
 	@echo "TARGETS:"
 	@echo "   all (default)"
 	@echo "   clean"
-	@echo "   magazine-managementApp"
+	@echo "   warehous-managementApp"
 	@echo "   raylib"
 	@echo ""
 	@echo "For more information, see https://github.com/premake/premake-core/wiki"

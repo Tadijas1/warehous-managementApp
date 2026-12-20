@@ -104,6 +104,7 @@ void Menagment_panel::Input()
 {
     //hover
     gameptr -> hover.HoverButton(&confirm);
+    gameptr -> hover.HoverButton(&addProdukt_button);
 
     // produkts input
     for(auto& produkt : produkts) { produkt.Input(); }
@@ -113,7 +114,7 @@ void Menagment_panel::Input()
     else if(((IsKeyPressed(KEY_TAB) && !IsKeyDown(KEY_LEFT_SHIFT)) || IsKeyPressed(KEY_J) || IsKeyPressed(KEY_DOWN)) && fromThereShow + whichProduktMarked < produkts.size()) whichProduktMarked++;
     else if(((IsKeyPressed(KEY_TAB) && !IsKeyDown(KEY_LEFT_SHIFT)) || IsKeyPressed(KEY_J) || IsKeyPressed(KEY_DOWN)) && fromThereShow + whichProduktMarked == produkts.size() && currentProfileptr -> type_of_profile == 0) {
         whichProduktMarked++;
-        addProdukt_button.ChangePosicion(2, 100.f * 10 - 68);
+        addProdukt_button.ChangePosicion(2, 100.f * (produkts.size()+1) - 68);
     }
 
     //arrow up and down
@@ -131,20 +132,22 @@ void Menagment_panel::Input()
     else if(currentProfileptr -> type_of_profile == 1) {
         if(IsKeyPressed(KEY_LEFT) && produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked > 0) produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked--;    
         if(IsKeyPressed(KEY_RIGHT)) produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked++;
+        for(auto element : produkts) { if(element.numberOfPicked < 0) element.numberOfPicked = 0;}
     } else {
         if(IsKeyPressed(KEY_LEFT) && produkts[whichProduktMarked+fromThereShow - 1].numberOfProdukts + produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked > 0) produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked--;
         if(IsKeyPressed(KEY_RIGHT) && produkts[whichProduktMarked+fromThereShow -1].numberOfPicked < 0) produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked++; 
+        for(auto element : produkts) { if(element.numberOfPicked > 0) element.numberOfPicked = 0;}
     }
 
     // What do to if click enter
-    if(IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {
+    if(IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE) || addProdukt_button.IsPressd(GetMousePosition(), IsMouseButtonPressed(MOUSE_BUTTON_LEFT))) {
         //Adding produkts
-        if(currentProfileptr -> type_of_profile == 0 && whichProduktMarked+fromThereShow == produkts.size() + 1) {
+        if(currentProfileptr -> type_of_profile == 0 && (whichProduktMarked+fromThereShow == produkts.size() + 1 || addProdukt_button.IsPressd(GetMousePosition(), IsMouseButtonPressed(MOUSE_BUTTON_LEFT)))) {
             addProdukt_button.IsPressd(GetMousePosition(), IsMouseButtonPressed(MOUSE_BUTTON_LEFT));
             gameptr -> place = 4;
         }
         //confirm button or enter
-        else {
+        else if(IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {
             for(auto& produkt : produkts) { produkt.resetNOP(); }
         }
     }

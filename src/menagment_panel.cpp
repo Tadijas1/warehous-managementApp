@@ -107,7 +107,7 @@ void Menagment_panel::Input()
     gameptr -> hover.HoverButton(&addProdukt_button);
 
     // produkts input
-    for(auto& produkt : produkts) { produkt.Input(); }
+    for(auto& produkt : produkts) { produkt.Input(currentProfileptr -> type_of_profile); }
 
     //moving between produkts with TAB and arrows
     if(((IsKeyPressed(KEY_TAB) && IsKeyDown(KEY_LEFT_SHIFT)) || IsKeyPressed(KEY_K) || IsKeyPressed(KEY_UP)) && fromThereShow + whichProduktMarked != 1) whichProduktMarked--;
@@ -123,22 +123,17 @@ void Menagment_panel::Input()
     for(int i = 0; i < produkts.size(); i++) {produkts[i].NewPlace(i + 1 - fromThereShow);}
     
     //changing numbersOfPicked
-    if(currentProfileptr -> type_of_profile == 0) {
-        if(whichProduktMarked+fromThereShow <= produkts.size()) {
-            if(IsKeyPressed(KEY_LEFT) && produkts[whichProduktMarked+fromThereShow - 1].numberOfProdukts + produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked > 0) produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked--;
-            if(IsKeyPressed(KEY_RIGHT)) produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked++;
-        }
-    }
-    else if(currentProfileptr -> type_of_profile == 1) {
-        if(IsKeyPressed(KEY_LEFT) && produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked > 0) produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked--;    
-        if(IsKeyPressed(KEY_RIGHT)) produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked++;
-        for(auto element : produkts) { if(element.numberOfPicked < 0) element.numberOfPicked = 0;}
-    } else {
+    if(currentProfileptr -> type_of_profile != 1) {
         if(IsKeyPressed(KEY_LEFT) && produkts[whichProduktMarked+fromThereShow - 1].numberOfProdukts + produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked > 0) produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked--;
-        if(IsKeyPressed(KEY_RIGHT) && produkts[whichProduktMarked+fromThereShow -1].numberOfPicked < 0) produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked++; 
-        for(auto element : produkts) { if(element.numberOfPicked > 0) element.numberOfPicked = 0;}
+    } else {
+        if(IsKeyPressed(KEY_LEFT) && produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked > 0) produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked--;
     }
-
+    if(currentProfileptr -> type_of_profile != 2) {
+        if(IsKeyPressed(KEY_RIGHT)) produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked++;
+    } else {
+        if(IsKeyPressed(KEY_RIGHT) && produkts[whichProduktMarked+fromThereShow -1].numberOfPicked < 0) produkts[whichProduktMarked+fromThereShow - 1].numberOfPicked++;
+    }
+    
     // What do to if click enter
     if(IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE) || addProdukt_button.IsPressd(GetMousePosition(), IsMouseButtonPressed(MOUSE_BUTTON_LEFT))) {
         //Adding produkts
@@ -147,7 +142,7 @@ void Menagment_panel::Input()
             gameptr -> place = 4;
         }
         //confirm button or enter
-        else if(IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {
+        else if(IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {   
             for(auto& produkt : produkts) { produkt.resetNOP(); }
         }
     }

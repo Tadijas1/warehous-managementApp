@@ -34,7 +34,7 @@ class Produkt
     void NewPlace(int place);
     void resetNOP() {numberOfProdukts += numberOfPicked; numberOfPicked = 0;}
 
-    void Input();
+    void Input(int profileNumber);
     void Update();
     void Draw();
     void TextsDraw();

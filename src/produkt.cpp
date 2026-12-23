@@ -26,15 +26,15 @@ void Produkt::NewPlace(int place)
     removeProdukt.ChangePosicion(1720, rect.y + (rect.height - 50)/2);
 }
 
-void Produkt::Input()
+void Produkt::Input(int profileNumber)
 {
     //hover buttons
     gameptr -> hover.HoverButton(&addProdukt);
-    gameptr -> hover.HoverButton(&removeProdukt);   
+    gameptr -> hover.HoverButton(&removeProdukt);
 
     //clicking buttons
-    if(addProdukt.IsPressd(GetMousePosition(), IsMouseButtonPressed(MOUSE_BUTTON_LEFT))) numberOfPicked++;
-    if(removeProdukt.IsPressd(GetMousePosition(), IsMouseButtonPressed(MOUSE_BUTTON_LEFT))) if(numberOfProdukts + numberOfPicked > 0) numberOfPicked--;
+    if(addProdukt.IsPressd(GetMousePosition(), IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) && profileNumber != 2) numberOfPicked++;
+    if(removeProdukt.IsPressd(GetMousePosition(), IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) && profileNumber != 1 && numberOfProdukts + numberOfPicked > 0) numberOfPicked--;
 }
 
 void Produkt::Update()
